@@ -39,3 +39,19 @@ User Stories currently being written. Apologies for the delay.
   * While on any page of the site:
     * I can log out of my account and be redirected to a page displaying recent posts.
       * So that I can easily log out to keep my information secure.
+
+## Books
+
+### Add Books
+
+* As a logged in user, I want to be able to add books to my account.
+  * On any page a Book is displayed, an option to add it will exist.
+  * Clicking the add button will bring up a modal with a selection for 'Read', 'Want to Read', and 'Currently Reading'.
+      + These are built-in shelves.
+
+### Request New Book Addition
+
+* As a logged in user, I want to be able to request a new book be added to the website.
+  * On any page, an option in the NavBar to `Request Book` will exist.
+  * Clicking this link will open a modal with a form submission to enable creation.
+    + Submission will inform the User that once reviewed, Book will be added to website.
