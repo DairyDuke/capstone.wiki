@@ -1,1 +1,1 @@
-User Stores goes here.
+User Stories currently being written. Apologies for the delay.
