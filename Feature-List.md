@@ -32,6 +32,11 @@
 - Users' reviews are displayed on their "My Books" page.
 - Review averages are displayed whenever a book is listed.
 
+## : User Profile Page
+
+- User Profile Page will be a page dedicated to their reading journey.
+- Users will be able to edit various sections:
+  + Favorites, quotes, reccomendations, stats, etc..
 
 ## New account creation, log in, log out, and guest/demo login
 
@@ -41,14 +46,19 @@
   + All User account links will redirect to login modal.
     - 'My Books', 'Read Status', 'Review', etc..
 - Logged out users are directed to the homepage requesting they login or signup.
-- Logged in users see a modified version of the homepage..
+- Logged in users see a modified version of the homepage.
 
-## Future Feature Plans
 
-- User Profile Page will allow for a favorites section, quotes, recommendations, and comment section.
+# Future Feature Plans
+
+## Account Levels (Bonus)
+
 - Users will have different account levels which will give new functionality:
   + Librarian, Author, Reader.
     - Librarians will be able to add books instantly.
     - Authors will be able to add their own published works and respond to reviews.
     - Readers will be the default user level.
+
+
+## Search (Bonus)
 - Search for books and users.
