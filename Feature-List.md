@@ -2,7 +2,8 @@
 
 ## Books (full CRUD)
 
-- Users can add books to their accounts.
+- Users can add books to their account.
+- Users can remove books from their account
 - Books are displayed in a User's 'My Books' page.
 - Books are displayed in an 'All Books' page.
 - Each book has an individual detailed page.
