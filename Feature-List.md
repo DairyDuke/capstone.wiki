@@ -32,7 +32,7 @@
 - Users' reviews are displayed on their "My Books" page.
 - Review averages are displayed whenever a book is listed.
 
-## : User Profile Page
+## User Profile Page
 
 - User Profile Page will be a page dedicated to their reading journey.
 - Users will be able to edit various sections:
