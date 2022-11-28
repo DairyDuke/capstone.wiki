@@ -353,7 +353,17 @@ Returns details of specific book determined by book's id.
               "summary":"TAMSYN MUIR is the bestselling author of the Locked Tomb Trilogy, which begins with Gideon the Ninth, continues with Harrow the Ninth, and concludes with Alecto the Ninth. Her short fiction has been nominated for the Nebula Award, the Shirley Jackson Award, the World Fantasy Award and the Eugie Foster Memorial Award. A Kiwi, she has spent most of her life in Howick, New Zealand, with time living in Waiuku and central Wellington. She currently lives and works in Oxford, in the United Kingdom."
             }
           ],
-          "AverageRating": 4.23,
+          "Reviews": [
+            {
+                "bookId": 2,
+                "createdAt": "Sun, 27 Nov 2022 18:41:26 GMT",
+                "id": 4,
+                "rating": 5.0,
+                "reviewText": "Another fun adventure with my favorite lazy over powered character. I find myself chuckling every time they meet a new character and just happens to look like a young women. If you've enjoyed the other volumes in this cozy Isekai series, you'll love this one also.",
+                "updatedAt": "Sun, 27 Nov 2022 18:41:26 GMT",
+                "userId": 2
+            },
+          ],
           "Shelved": "currently reading"
     }
     ```
@@ -893,3 +903,4 @@ Allows the current user to remove a book from a bookshelf. Books removed from st
   /reviews/:bookId
 ### Delete a Review
   /reviews/:bookId
+
