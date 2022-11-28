@@ -12,7 +12,7 @@
 /books/:bookId - GET - Gets specific Book details.
 /books - POST- Creates a new book.
 /books/:bookId - PUT - Edits a current Book entry.
-/books - DELETE - Deletes a current Book entry.
+/books/:bookId  - DELETE - Deletes a current Book entry.
 
 /bookshelves - GET - Get all Bookshelves owned by current User.
 /bookshelves/:shelfId - GET - Get specific Bookshelf details and more detailed Books-in-shelf list.
