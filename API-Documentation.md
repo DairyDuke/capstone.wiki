@@ -2,8 +2,33 @@
 ![image](https://user-images.githubusercontent.com/32800127/204152493-4d26f01e-3e48-4148-b0c1-ffb6627b4578.png)
 
 ## Summary of Routes
+```
+/auth - GET - Returns current User data.
+/auth/login - POST - Logs in current User.
+/auth/logout - POST - Logs out current User.
+/auth/signup - POST - Allows current User to create an account.
 
+/books - GET - Gets all Books available on website.
+/books/:bookId - GET - Gets specific Book details.
+/books - POST- Creates a new book.
+/books/:bookId - PUT - Edits a current Book entry.
+/books - DELETE - Deletes a current Book entry.
 
+/bookshelves - GET - Get all Bookshelves owned by current User.
+/bookshelves/:shelfId - GET - Get specific Bookshelf details and more detailed Books-in-shelf list.
+/bookshelves - POST - Create a new Bookshelf.
+/bookshelves/:shelfId - PUT - Update a Bookshelf name.
+/bookshelves/:sheldId - DELETE - Delete a Bookshelf.
+
+/books/:bookId/bookshelf - POST - Adds a Book to a User's Bookshelf.
+/books/:bookId/bookshelf - DELETE - Removes a Book from a User's Bookshelf.
+
+/reviews - GET - Get all Reviews by current User.
+/reviews/:bookId - GET - Get all Reviews for specific Book.
+/reviews/:bookId - POST - Post a review for a specific Book.
+/reviews/:bookId - PUT - Edit a Review for a Book.
+/reviews/:bookId - DELETE - Delete a Review for a Book.
+```
 ## USER AUTHENTICATION/AUTHORIZATION
 
 ### All endpoints that require authentication
