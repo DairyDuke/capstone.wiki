@@ -1,5 +1,5 @@
 ## DATABASE SCHEMA
-![image](https://user-images.githubusercontent.com/32800127/204152493-4d26f01e-3e48-4148-b0c1-ffb6627b4578.png)
+![image](https://user-images.githubusercontent.com/32800127/204655065-1d90034e-c298-42b4-9409-03bc1aac8ba8.png)
 
 ## Summary of Routes
 ```
