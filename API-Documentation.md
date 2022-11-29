@@ -26,8 +26,8 @@
 /reviews - GET - Get all Reviews by current User.
 /reviews/:bookId - GET - Get all Reviews for specific Book.
 /reviews/:bookId - POST - Post a review for a specific Book.
-/reviews/:bookId - PUT - Edit a Review for a Book.
-/reviews/:bookId - DELETE - Delete a Review for a Book.
+/reviews/:bookId/:reviewId - PUT - Edit a Review for a Book.
+/reviews/:bookId/:reviewId - DELETE - Delete a Review for a Book.
 ```
 ## USER AUTHENTICATION/AUTHORIZATION
 
