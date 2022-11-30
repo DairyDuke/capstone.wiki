@@ -298,27 +298,40 @@ Returns all the books available on the site.
 
     ```json
     {
-      "Books": [
+    "Books": [
         {
-          "id": 1,
-          "title": "gideon the ninth",
-          "genre": "fantasy",
-          "summary": "The Emperor needs necromancers. The Ninth Necromancer needs a swordswoman.",
-          "Cover": "link_to_cover",
-          "Creators": [
-            {
-              "id": 1,
-              "role": "author",
-              "name": "tamsyn muir",
-              "creatorImageUrl":"image_of_author",
-              "summary":"TAMSYN MUIR is the bestselling author of the Locked Tomb Trilogy, which begins with Gideon the Ninth, continues with Harrow the Ninth, and concludes with Alecto the Ninth. Her short fiction has been nominated for the Nebula Award, the Shirley Jackson Award, the World Fantasy Award and the Eugie Foster Memorial Award. A Kiwi, she has spent most of her life in Howick, New Zealand, with time living in Waiuku and central Wellington. She currently lives and works in Oxford, in the United Kingdom."
-            }
-          ],
-          "AverageRating": 4.23,
-          "Shelved": "currently reading"
-        }
-      ]
-    }
+            "AverageRating": 4.0,
+            "Cover": "https://i.imgur.com/WcyUU0W.jpg",
+            "Creators": [
+                {
+                    "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+                    "creatorImageUrl": "https://i.imgur.com/xHHfcf4.jpg",
+                    "id": 1,
+                    "name": "tamsyn muir",
+                    "role": "author",
+                    "summary": "TAMSYN MUIR is the bestselling author of the Locked Tomb Trilogy, which begins with Gideon the Ninth, continues with Harrow the Ninth, and concludes with Alecto the Ninth. Her short fiction has been nominated for the Nebula Award, the Shirley Jackson Award, the World Fantasy Award and the Eugie Foster Memorial Award. A Kiwi, she has spent most of her life in Howick, New Zealand, with time living in Waiuku and central Wellington. She currently lives and works in Oxford, in the United Kingdom.",
+                    "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT"
+                }
+            ],
+            "Shelved": [
+                {
+                    "bookshelfName": "read",
+                    "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+                    "id": 1,
+                    "protected": true,
+                    "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+                    "userId": 1
+                }
+            ],
+            "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+            "genre": "fantasy",
+            "id": 1,
+            "summary": "The Emperor needs necromancers. The Ninth Necromancer needs a swordswoman. Gideon has a sword, some dirty magazines, and no more time for undead nonsense.",
+            "title": "Gideon the Ninth",
+            "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT"
+        },
+    ]
+}
     ```
 
 ### Get specific Book details
