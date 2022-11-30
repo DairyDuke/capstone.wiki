@@ -407,20 +407,15 @@ Create a new book, returns confirmation of submission and new book.
   * Body:
 
     ```json
-       {
-        "title": "gideon the ninth",
-        "genre": "fantasy",
-        "summary": "The Emperor needs necromancers. The Ninth Necromancer needs a swordswoman.",
-        "cover_image_url": "URL - null acceptable",
-        "creators": [
-            {
-              "role": "author",
-              "name": "tamsyn muir",
-              "creator_image_url": "URL - null acceptable",
-              "summary": "Can be Null"
-            }
-          ],
-        }
+      {
+    "cover_image_url": "https://i.imgur.com/nhyr6gN.jpg",
+    "createdAt": "Wed, 30 Nov 2022 20:28:02 GMT",
+    "genre": "science fiction",
+    "id": 4,
+    "summary": "The Matrix is a world within the world, a global consensus-hallucination, the representation of every byte of data in cyberspace...Henry Dorsett Case was the sharpest data-thief in the business, until vengeful former employees crippled his nervous system. But now a new and very mysterious employer recruits him for a last-chance run. The target: an unthinkably powerful artificial intelligence orbiting Earth in service of the sinister Tessier-Ashpool business clan. With a dead man riding shotgun and Molly, mirror-eyed street-samurai, to watch his back, Case embarks on an adventure that ups the ante on an entire genre of fiction.",
+    "title": "neuromancer",
+    "updatedAt": "Wed, 30 Nov 2022 20:28:02 GMT"
+     }
     ```
 
 * Successful Response
