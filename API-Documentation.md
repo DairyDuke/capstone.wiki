@@ -606,62 +606,62 @@ Returns all the bookshelves owned the selected user.
 
     ```json
     {
-  "Bookshelves": [
-    {
-      "Stacks": [],
-      "bookshelfName": "winte2wr reading",
-      "createdAt": "Wed, 30 Nov 2022 17:48:46 GMT",
-      "id": 11,
-      "protected": false,
-      "updatedAt": "Wed, 30 Nov 2022 17:48:46 GMT",
-      "userId": 1
-    },
-    {
-      "Stacks": [
-        {
-          "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
-          "genre": "modern fantasy",
-          "id": 3,
-          "summary": "Lost Items Found. Paranormal Investigations. Consulting. Advice. Reasonable Rates. No Love Potions, Endless Purses, or Other Entertainment. Harry Dresden is the best at what he does. Well, technically, he's the only at what he does. So when the Chicago P.D. has a case that transcends mortal creativity or capability, they come to him for answers. For the ''everyday'' world is actually full of strange and magical things\u2014and most don't play well with humans. That's where Harry comes in. Takes a wizard to catch a\u2014well, whatever. There's just one problem. Business, to put it mildly, stinks. So when the police bring him in to consult on a grisly double murder committed with black magic, Harry's seeing dollar signs. But where there's black magic, there's a black mage behind it. And now that mage knows Harry's name. And that's when things start to get interesting. Magic - it can get a guy killed.",
-          "title": "Storm Front",
-          "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT"
-        }
-      ],
-      "bookshelfName": "currently reading",
-      "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
-      "id": 3,
-      "protected": true,
-      "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT",
-      "userId": 1
-    },
-    {
-      "Stacks": [],
-      "bookshelfName": "want to read",
-      "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
-      "id": 2,
-      "protected": true,
-      "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT",
-      "userId": 1
-    },
-    {
-      "Stacks": [
-        {
-          "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
-          "genre": "fantasy",
-          "id": 1,
-          "summary": "The Emperor needs necromancers. The Ninth Necromancer needs a swordswoman. Gideon has a sword, some dirty magazines, and no more time for undead nonsense.",
-          "title": "Gideon the Ninth",
-          "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT"
-        }
-      ],
-      "bookshelfName": "read",
-      "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
-      "id": 1,
-      "protected": true,
-      "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT",
-      "userId": 1
-    }
-  ]
+        "Bookshelves": [
+          {
+            "Stacks": [],
+            "bookshelfName": "winte2wr reading",
+            "createdAt": "Wed, 30 Nov 2022 17:48:46 GMT",
+            "id": 11,
+            "protected": false,
+            "updatedAt": "Wed, 30 Nov 2022 17:48:46 GMT",
+            "userId": 1
+          },
+          {
+            "Stacks": [
+              {
+                "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+                "genre": "modern fantasy",
+                "id": 3,
+                "summary": "Lost Items Found. Paranormal Investigations. Consulting. Advice. Reasonable Rates. No Love Potions, Endless Purses, or Other Entertainment. Harry Dresden is the best at what he does. Well, technically, he's the only at what he does. So when the Chicago P.D. has a case that transcends mortal creativity or capability, they come to him for answers. For the ''everyday'' world is actually full of strange and magical things\u2014and most don't play well with humans. That's where Harry comes in. Takes a wizard to catch a\u2014well, whatever. There's just one problem. Business, to put it mildly, stinks. So when the police bring him in to consult on a grisly double murder committed with black magic, Harry's seeing dollar signs. But where there's black magic, there's a black mage behind it. And now that mage knows Harry's name. And that's when things start to get interesting. Magic - it can get a guy killed.",
+                "title": "Storm Front",
+                "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT"
+              }
+            ],
+            "bookshelfName": "currently reading",
+            "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+            "id": 3,
+            "protected": true,
+            "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+            "userId": 1
+          },
+          {
+            "Stacks": [],
+            "bookshelfName": "want to read",
+            "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+            "id": 2,
+            "protected": true,
+            "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+            "userId": 1
+          },
+          {
+            "Stacks": [
+              {
+                "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+                "genre": "fantasy",
+                "id": 1,
+                "summary": "The Emperor needs necromancers. The Ninth Necromancer needs a swordswoman. Gideon has a sword, some dirty magazines, and no more time for undead nonsense.",
+                "title": "Gideon the Ninth",
+                "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT"
+              }
+            ],
+            "bookshelfName": "read",
+            "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+            "id": 1,
+            "protected": true,
+            "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+            "userId": 1
+          }
+        ]
     }
     ```
 
