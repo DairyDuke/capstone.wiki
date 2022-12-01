@@ -1,6 +1,11 @@
 ## DATABASE SCHEMA
 ![image](https://user-images.githubusercontent.com/32800127/204655065-1d90034e-c298-42b4-9409-03bc1aac8ba8.png)
 
+<!-- 1: Books -->
+<!-- 2: Custom Bookshelves -->
+<!-- 3: Reviews -->
+<!-- 4: User Profile Page -->
+
 ## Summary of Routes
 ```
 /auth - GET - Returns current User data.
@@ -13,6 +18,14 @@
 /books - POST- Creates a new book.
 /books/:bookId - PUT - Edits a current Book entry.
 /books/:bookId  - DELETE - Deletes a current Book entry.
+
+Still need to write API for Creators
+/creators - GET - Gets all Creators currently in Database.
+/creators - POST - Creates a new Creator.
+/creators/:creatorId - PUT - Edits a Creator.
+/creators/:creatorId - DELETE - Deletes a Creator.
+/creators/:creatorId/books - POST - Establishes the association between Creator and Book.
+/creators/:creatorId/books - DELETE - Removes sthe association between Creator and Book.
 
 /bookshelves - GET - Get all Bookshelves owned by current User.
 /bookshelves/:shelfId - GET - Get specific Bookshelf details and more detailed Books-in-shelf list.
@@ -330,8 +343,8 @@ Returns all the books available on the site.
             "title": "Gideon the Ninth",
             "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT"
         },
-    ]
-}
+      ]
+    }
     ```
 
 ### Get specific Book details
@@ -352,33 +365,50 @@ Returns details of specific book determined by book's id.
 
     ```json
     {
-          "id": 1,
-          "title": "gideon the ninth",
-          "genre": "fantasy",
-          "summary": "The Emperor needs necromancers. The Ninth Necromancer needs a swordswoman.",
-          "Cover": "link_to_cover",
-          "Creators": [
-            {
-              "id": 1,
-              "role": "author",
-              "name": "tamsyn muir",
-              "creatorImageUrl":"image_of_author",
-              "summary":"TAMSYN MUIR is the bestselling author of the Locked Tomb Trilogy, which begins with Gideon the Ninth, continues with Harrow the Ninth, and concludes with Alecto the Ninth. Her short fiction has been nominated for the Nebula Award, the Shirley Jackson Award, the World Fantasy Award and the Eugie Foster Memorial Award. A Kiwi, she has spent most of her life in Howick, New Zealand, with time living in Waiuku and central Wellington. She currently lives and works in Oxford, in the United Kingdom."
-            }
-          ],
-          "Reviews": [
-            {
-                "bookId": 2,
-                "createdAt": "Sun, 27 Nov 2022 18:41:26 GMT",
-                "id": 4,
-                "rating": 5.0,
-                "reviewText": "Another fun adventure with my favorite lazy over powered character. I find myself chuckling every time they meet a new character and just happens to look like a young women. If you've enjoyed the other volumes in this cozy Isekai series, you'll love this one also.",
-                "updatedAt": "Sun, 27 Nov 2022 18:41:26 GMT",
-                "userId": 2
-            },
-          ],
-          "Shelved": "currently reading"
-    }
+    "Cover": "https://i.imgur.com/WcyUU0W.jpg",
+    "Creators": [
+        {
+            "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+            "creatorImageUrl": "https://i.imgur.com/xHHfcf4.jpg",
+            "id": 1,
+            "name": "tamsyn muir",
+            "role": "author",
+            "summary": "TAMSYN MUIR is the bestselling author of the Locked Tomb Trilogy, which begins with Gideon the Ninth, continues with Harrow the Ninth, and concludes with Alecto the Ninth. Her short fiction has been nominated for the Nebula Award, the Shirley Jackson Award, the World Fantasy Award and the Eugie Foster Memorial Award. A Kiwi, she has spent most of her life in Howick, New Zealand, with time living in Waiuku and central Wellington. She currently lives and works in Oxford, in the United Kingdom.",
+            "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT"
+        }
+    ],
+    "Reviewed": [
+        {
+            "bookId": 1,
+            "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+            "id": 1,
+            "rating": 5.0,
+            "reviewText": "I am late in reviewing this, as I finished it over a year ago, but it's a sign of the book's strength that I am still thinking about it! Muir has created a galactic empire upheld by necromancy: Nine houses, each of which governs it own world and specializes in its own form of death magic, all bound together by the Emperor, the immortal Necrolord Prime and his band of super-powerful, undying 'necrosaints' -- the Lyctors.",
+            "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+            "userId": 1
+        },
+        {
+            "bookId": 1,
+            "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+            "id": 3,
+            "rating": 3.0,
+            "reviewText": "I cannot actually believe my hands declared their independence from the auto-control of my brain and gave 3.5 stars and rounded it down to three stars! I can shout at my hands and tell them they are ungrateful! They should have clapped this author’s creativity for this controversial, unique, fantastic plot and good characterization but well, my hands made the right decision! You know why! Okay keep reading and stop yawning in front of me!",
+            "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+            "userId": 2
+        }
+    ],
+    "Shelved": [
+        false,
+        false,
+        false
+    ],
+    "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+    "genre": "fantasy",
+    "id": 1,
+    "summary": "The Emperor needs necromancers. The Ninth Necromancer needs a swordswoman. Gideon has a sword, some dirty magazines, and no more time for undead nonsense.",
+    "title": "Gideon the Ninth",
+    "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT"
+}
     ```
 
 * Error response: Couldn't find a Book with the specified id
@@ -407,15 +437,12 @@ Create a new book, returns confirmation of submission and new book.
   * Body:
 
     ```json
-      {
-    "cover_image_url": "https://i.imgur.com/nhyr6gN.jpg",
-    "createdAt": "Wed, 30 Nov 2022 20:28:02 GMT",
-    "genre": "science fiction",
-    "id": 4,
-    "summary": "The Matrix is a world within the world, a global consensus-hallucination, the representation of every byte of data in cyberspace...Henry Dorsett Case was the sharpest data-thief in the business, until vengeful former employees crippled his nervous system. But now a new and very mysterious employer recruits him for a last-chance run. The target: an unthinkably powerful artificial intelligence orbiting Earth in service of the sinister Tessier-Ashpool business clan. With a dead man riding shotgun and Molly, mirror-eyed street-samurai, to watch his back, Case embarks on an adventure that ups the ante on an entire genre of fiction.",
+        {
     "title": "neuromancer",
-    "updatedAt": "Wed, 30 Nov 2022 20:28:02 GMT"
-     }
+    "genre": "science fiction",
+    "summary": "The Matrix is a world within the world, a global consensus-hallucination, the representation of every byte of data in cyberspace...Henry Dorsett Case was the sharpest data-thief in the business, until vengeful former employees crippled his nervous system. But now a new and very mysterious employer recruits him for a last-chance run. The target: an unthinkably powerful artificial intelligence orbiting Earth in service of the sinister Tessier-Ashpool business clan. With a dead man riding shotgun and Molly, mirror-eyed street-samurai, to watch his back, Case embarks on an adventure that ups the ante on an entire genre of fiction.",
+    "cover_image_url": "https://i.imgur.com/nhyr6gN.jpg"
+      }
     ```
 
 * Successful Response
@@ -425,24 +452,15 @@ Create a new book, returns confirmation of submission and new book.
   * Body:
 
     ```json
-    {
-          "id": 1,
-          "title": "gideon the ninth",
-          "genre": "fantasy",
-          "summary": "The Emperor needs necromancers. The Ninth Necromancer needs a swordswoman.",
-          "Cover": "link_to_cover",
-          "Creators": [
-            {
-              "id": 1,
-              "role": "author",
-              "name": "tamsyn muir",
-              "creator_image_url":"image_of_author",
-              "summary":"TAMSYN MUIR is the bestselling author of the Locked Tomb Trilogy, which begins with Gideon the Ninth, continues with Harrow the Ninth, and concludes with Alecto the Ninth. Her short fiction has been nominated for the Nebula Award, the Shirley Jackson Award, the World Fantasy Award and the Eugie Foster Memorial Award. A Kiwi, she has spent most of her life in Howick, New Zealand, with time living in Waiuku and central Wellington. She currently lives and works in Oxford, in the United Kingdom."
-            }
-          ],
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
-    }
+        {
+    "cover_image_url": "https://i.imgur.com/nhyr6gN.jpg",
+    "createdAt": "Wed, 30 Nov 2022 20:28:02 GMT",
+    "genre": "science fiction",
+    "id": 4,
+    "summary": "The Matrix is a world within the world, a global consensus-hallucination, the representation of every byte of data in cyberspace...Henry Dorsett Case was the sharpest data-thief in the business, until vengeful former employees crippled his nervous system. But now a new and very mysterious employer recruits him for a last-chance run. The target: an unthinkably powerful artificial intelligence orbiting Earth in service of the sinister Tessier-Ashpool business clan. With a dead man riding shotgun and Molly, mirror-eyed street-samurai, to watch his back, Case embarks on an adventure that ups the ante on an entire genre of fiction.",
+    "title": "neuromancer",
+    "updatedAt": "Wed, 30 Nov 2022 20:28:02 GMT"
+      }
     ```
 
 * Error Response: Body validation error
@@ -458,10 +476,7 @@ Create a new book, returns confirmation of submission and new book.
       "errors": {
 	      "title": "This field is required.",
 	      "genre": "This field is required.",
-        "cover_image_url": "This must be a URL or blank.",
-	      "role": "This field is required.",
-	      "name": "This field is required.",
-        "creator_image_url": "This must be a URL or blank.",
+        "cover_image_url": "This must be a URL or blank."
        }
     }
     ```
@@ -480,20 +495,12 @@ Updates and returns an existing Book.
   * Body:
 
     ```json
-       {
-        "title": "gideon the ninth",
-        "genre": "fantasy",
-        "summary": "The Emperor needs necromancers. The Ninth Necromancer needs a swordswoman.",
-        "cover_image_url": "URL - null acceptable",
-        "creators": [
-            {
-              "role": "author",
-              "name": "tamsyn muir",
-              "creator_image_url": "URL - null acceptable",
-              "summary": "Can be Null"
-            }
-          ],
-        }
+        {
+    "title": "neuromancer",
+    "genre": "science fiction",
+    "summary": "The Matrix is a world within the world, a global consensus-hallucination, the representation of every byte of data in cyberspace...Henry Dorsett Case was the sharpest data-thief in the business, until vengeful former employees crippled his nervous system. But now a new and very mysterious employer recruits him for a last-chance run. The target: an unthinkably powerful artificial intelligence orbiting Earth in service of the sinister Tessier-Ashpool business clan. With a dead man riding shotgun and Molly, mirror-eyed street-samurai, to watch his back, Case embarks on an adventure that ups the ante on an entire genre of fiction.",
+    "cover_image_url": "https://i.imgur.com/nhyr6gN.jpg"
+      }
     ```
 
 * Successful Response
@@ -503,24 +510,15 @@ Updates and returns an existing Book.
   * Body:
 
     ```json
-    {
-          "id": 1,
-          "title": "gideon the ninth",
-          "genre": "fantasy",
-          "summary": "The Emperor needs necromancers. The Ninth Necromancer needs a swordswoman.",
-          "Cover": "link_to_cover",
-          "Creators": [
-            {
-              "id": 1,
-              "role": "author",
-              "name": "tamsyn muir",
-              "creator_image_url":"image_of_author",
-              "summary":"TAMSYN MUIR is the bestselling author of the Locked Tomb Trilogy, which begins with Gideon the Ninth, continues with Harrow the Ninth, and concludes with Alecto the Ninth. Her short fiction has been nominated for the Nebula Award, the Shirley Jackson Award, the World Fantasy Award and the Eugie Foster Memorial Award. A Kiwi, she has spent most of her life in Howick, New Zealand, with time living in Waiuku and central Wellington. She currently lives and works in Oxford, in the United Kingdom."
-            }
-          ],
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
-    }
+        {
+    "cover_image_url": "https://i.imgur.com/nhyr6gN.jpg",
+    "createdAt": "Wed, 30 Nov 2022 20:28:02 GMT",
+    "genre": "science fiction",
+    "id": 4,
+    "summary": "The Matrix is a world within the world, a global consensus-hallucination, the representation of every byte of data in cyberspace...Henry Dorsett Case was the sharpest data-thief in the business, until vengeful former employees crippled his nervous system. But now a new and very mysterious employer recruits him for a last-chance run. The target: an unthinkably powerful artificial intelligence orbiting Earth in service of the sinister Tessier-Ashpool business clan. With a dead man riding shotgun and Molly, mirror-eyed street-samurai, to watch his back, Case embarks on an adventure that ups the ante on an entire genre of fiction.",
+    "title": "neuromancer",
+    "updatedAt": "Wed, 30 Nov 2022 23:58:54 GMT"
+      }
     ```
 
 * Error Response: Body validation error
@@ -536,10 +534,7 @@ Updates and returns an existing Book.
       "errors": {
 	      "title": "This field is required.",
 	      "genre": "This field is required.",
-        "cover_image_url": "This must be a URL or blank.",
-	      "role": "This field is required.",
-	      "name": "This field is required.",
-        "creator_image_url": "This must be a URL or blank.",
+        "cover_image_url": "This must be a URL or blank."
        }
     }
     ```
@@ -610,35 +605,64 @@ Returns all the bookshelves owned the selected user.
   * Body:
 
     ```json
-       {
-      "Bookshelves": [
+    {
+  "Bookshelves": [
+    {
+      "Stacks": [],
+      "bookshelfName": "winte2wr reading",
+      "createdAt": "Wed, 30 Nov 2022 17:48:46 GMT",
+      "id": 11,
+      "protected": false,
+      "updatedAt": "Wed, 30 Nov 2022 17:48:46 GMT",
+      "userId": 1
+    },
+    {
+      "Stacks": [
         {
-          "bookshelf_name": "read",
-          "total_books_in_shelf": 10,
-          "Books":[
-            {
-              "id": 2,
-              "title": "gideon the ninth"
-            }
-          ]
-        },
-        {
-          "bookshelf_name": "want to read",
-          "total_books_in_shelf": 0,
-          "Books":[
-            {
-              "id": 3,
-              "title": "storm front"
-            }
-          ]
-        },
-        {
-          "bookshelf_name": "currently reading",
-          "total_books_in_shelf": 0,
-          "Books":[]
+          "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+          "genre": "modern fantasy",
+          "id": 3,
+          "summary": "Lost Items Found. Paranormal Investigations. Consulting. Advice. Reasonable Rates. No Love Potions, Endless Purses, or Other Entertainment. Harry Dresden is the best at what he does. Well, technically, he's the only at what he does. So when the Chicago P.D. has a case that transcends mortal creativity or capability, they come to him for answers. For the ''everyday'' world is actually full of strange and magical things\u2014and most don't play well with humans. That's where Harry comes in. Takes a wizard to catch a\u2014well, whatever. There's just one problem. Business, to put it mildly, stinks. So when the police bring him in to consult on a grisly double murder committed with black magic, Harry's seeing dollar signs. But where there's black magic, there's a black mage behind it. And now that mage knows Harry's name. And that's when things start to get interesting. Magic - it can get a guy killed.",
+          "title": "Storm Front",
+          "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT"
         }
-        ]
-      }
+      ],
+      "bookshelfName": "currently reading",
+      "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+      "id": 3,
+      "protected": true,
+      "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+      "userId": 1
+    },
+    {
+      "Stacks": [],
+      "bookshelfName": "want to read",
+      "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+      "id": 2,
+      "protected": true,
+      "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+      "userId": 1
+    },
+    {
+      "Stacks": [
+        {
+          "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+          "genre": "fantasy",
+          "id": 1,
+          "summary": "The Emperor needs necromancers. The Ninth Necromancer needs a swordswoman. Gideon has a sword, some dirty magazines, and no more time for undead nonsense.",
+          "title": "Gideon the Ninth",
+          "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT"
+        }
+      ],
+      "bookshelfName": "read",
+      "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+      "id": 1,
+      "protected": true,
+      "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+      "userId": 1
+    }
+  ]
+    }
     ```
 
 ### Get a specific Shelf
@@ -658,29 +682,30 @@ Returns specific bookshelves owned the selected user and books contained.
   * Body:
 
     ```json
+      {
+    "Stacks": [
         {
-          "bookshelf_name": "read",
-          "total_books_in_shelf": 10,
-          "Books":[
-            {
-              "id": 2,
-              "title": "",
-              "genre": "fantasy",
-              "summary": "The Emperor needs necromancers. The Ninth Necromancer needs a swordswoman.",
-              "Cover": "link_to_cover",
-              "Creators": [
-                {
-                  "id": 1,
-                  "role": "author",
-                  "name": "tamsyn muir",
-                  "creatorImageUrl":"image_of_author",
-                  "summary":"TAMSYN MUIR is the bestselling author of the Locked Tomb Trilogy, which begins with Gideon the Ninth, continues with Harrow the Ninth, and concludes with Alecto the Ninth. Her short fiction has been nominated for the Nebula Award, the Shirley Jackson Award, the World Fantasy Award and the Eugie Foster Memorial Award. A Kiwi, she has spent most of her life in Howick, New Zealand, with time living in Waiuku and central Wellington. She currently lives and works in Oxford, in the United Kingdom."
-                }
-             ],
-             "AverageRating": 4.23
-            }
-          ]
+            "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+            "genre": "fantasy",
+            "id": 1,
+            "summary": "The Emperor needs necromancers. The Ninth Necromancer needs a swordswoman. Gideon has a sword, some dirty magazines, and no more time for undead nonsense.",
+            "title": "Gideon the Ninth",
+            "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT"
         }
+    ],
+    "Users": {
+        "email": "demo@aa.io",
+        "id": 1,
+        "profileImageUrl": "https://i.imgur.com/ljmUlzb.jpg",
+        "username": "Demo"
+    },
+    "bookshelfName": "read",
+    "createdAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+    "id": 1,
+    "protected": true,
+    "updatedAt": "Tue, 29 Nov 2022 14:59:46 GMT",
+    "userId": 1
+      }
     ```
 
 * Error response: Couldn't find a Shelf with the specified id
@@ -721,9 +746,12 @@ Create a new shelf.
 
     ```json
     {
-      "bookshelf_name": "summer reading",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+    "bookshelfName": "summer reading",
+    "createdAt": "Thu, 01 Dec 2022 00:08:29 GMT",
+    "id": 12,
+    "protected": false,
+    "updatedAt": "Thu, 01 Dec 2022 00:08:29 GMT",
+    "userId": 1
     }
     ```
 
@@ -771,9 +799,12 @@ Updates and returns an existing Shelf.
 
     ```json
     {
-      "bookshelf_name": "friend reccomends",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+    "bookshelf_name": "friend reccomends",
+    "createdAt": "Thu, 01 Dec 2022 00:08:29 GMT",
+    "id": 12,
+    "protected": false,
+    "updatedAt": "Thu, 01 Dec 2022 00:08:29 GMT",
+    "userId": 1
     }
     ```
 
@@ -805,6 +836,16 @@ Updates and returns an existing Shelf.
     }
     ```
 
+  * Error response: User attempted to edit staple shelf: Read, Want to Read, Currently Reading.
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+    "message": "Read, Want to read, Currently Reading shelves can not be edited!"
+    }
+    ```
 ### Delete a Shelf
 
 Deletes an existing Bookshelf.
@@ -824,7 +865,9 @@ Deletes an existing Bookshelf.
 
     ```json
     {
-      "message": "Successfully deleted",
+    "bookshelf_id": 12,
+    "bookshelf_name": "friend reccomends",
+    "message": "Successfully deleted"
     }
     ```
 
@@ -849,7 +892,7 @@ Allows the current user to add a book to a bookshelf. They must add it to one of
 * Request
   * Method: POST
   * URL: /books/:bookId/bookshelf
-  * Body:
+  * Body: (One or the other must be populated, not both)
 
     ```json
        {
@@ -879,11 +922,12 @@ Allows the current user to remove a book from a bookshelf. Books removed from st
 * Request
   * Method: Delete
   * URL: /books/:bookId/bookshelf
-  * Body:
+  * Body: (One or the other must be populated, not both)
 
     ```json
        {
-        "bookshelf_name": "read"
+        "bookshelf_name": "read",
+        "custom_bookshelf_name": "can be null"
        }
     ```
 
@@ -899,6 +943,22 @@ Allows the current user to remove a book from a bookshelf. Books removed from st
        }
     ```
 
+## Creators
+### Get all Creators
+  /creators -
+### Create a Creator
+  /creators -
+### Edit a Creator
+  /creators/:creatorId -
+### Delete a Creator
+  /creators/:creatorId -
+
+### Add Creator / Book Association
+  /creators/:creatorId/books -
+### Remove Creator / Book Association
+  /creators/:creatorId/books -
+
+
 ## Reviews
 
 ### Get all Reviews by current User
@@ -911,4 +971,3 @@ Allows the current user to remove a book from a bookshelf. Books removed from st
   /reviews/:bookId
 ### Delete a Review
   /reviews/:bookId
-
