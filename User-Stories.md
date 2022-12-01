@@ -45,7 +45,7 @@
 * As a logged in user, I want to be able to create a new book for the website.
   * On any page, an option in the NavBar in the user's menu to `Create Book` will exist.
   * Clicking this link will open a modal with a form submission to enable creation.
-    + Successfull submission will redirect user to `Book Details` page.
+    + Successful submission will redirect user to `Book Details` page.
 
 ### Viewing Books
 
@@ -125,7 +125,7 @@
   * On any page a Book details are on display, an option to `Add Creator` will exist.
   * Clicking this link will open a modal with a form submission to enable creation.
   * This will allow me to specify the role, name, profile image, and summary of the creator.
-    + Successfull submission will redirect user back to Book's details page.
+    + Successful submission will redirect user back to Book's details page.
 
 ### View a Creator
 
@@ -138,14 +138,14 @@
 * As a logged in user, I want to be able to quickly edit the details of a Creator:
   * Whenever the full details of a Creator are on display, an option to edit will exit.
   * This option will open an edit modal which will populate with the current information.
-  * Unpon successful submission, the modal will close and the details will be refreshed.
+  * Upon successful submission, the modal will close and the details will be refreshed.
 
 ### Delete a Creator
 
 * As a logged in user, I want to be able to delete a Creator:
   * Whenever the full details of a Creator are on display, an option to delete will exit.
   * This option will open a modal asking for confirmation. 
-  * Unpon successful submission, the modal will close and the details will be removed.
+  * Upon successful submission, the modal will close and the details will be removed.
   * For books lacking creators, an option to creator one will be present, mirroring the 'Create a Creator' modal form.
 
 ## Reviews
