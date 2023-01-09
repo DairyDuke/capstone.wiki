@@ -1,3 +1,4 @@
+
 ## DATABASE SCHEMA
 ![image](https://user-images.githubusercontent.com/32800127/204655065-1d90034e-c298-42b4-9409-03bc1aac8ba8.png)
 
@@ -12,6 +13,7 @@
 /auth/login - POST - Logs in current User.
 /auth/logout - POST - Logs out current User.
 /auth/signup - POST - Allows current User to create an account.
+/auth/current/bookshelves - GET - Get all Bookshelves owned by current User.
 
 /books - GET - Gets all Books available on website.
 /books/:bookId - GET - Gets specific Book details.
@@ -27,7 +29,7 @@ Still need to write API for Creators
 /creators/:creatorId/books - POST - Establishes the association between Creator and Book.
 /creators/:creatorId/books - DELETE - Removes sthe association between Creator and Book.
 
-/bookshelves - GET - Get all Bookshelves owned by current User.
+/bookshelves - GET - Get all Bookshelves and contents on the website.
 /bookshelves/:shelfId - GET - Get specific Bookshelf details and more detailed Books-in-shelf list.
 /bookshelves - POST - Create a new Bookshelf.
 /bookshelves/:shelfId - PUT - Update a Bookshelf name.
@@ -134,7 +136,7 @@ information.
     {
       "errors": {
           "email": "Email provided not found.",
-          "password": "Password was incorrect.",
+          "password": "Password was incorrect.",
           "password": "No such user exists."
       }
     }
